@@ -1,0 +1,209 @@
+:root {
+    --bg-body: #fdfdfd;
+    --primary: #1a1a1a;
+    --accent: #ff6b35; 
+    --border: #ececec;
+    --text-muted: #707070;
+    --error-red: #e63946;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+body { background-color: var(--bg-body); color: var(--primary); }
+
+/* --- HEADER --- */
+header {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+    padding: 15px 5%;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 1000;
+}
+.logo { font-size: 18px; font-weight: 800; text-transform: uppercase; text-decoration: none; color: inherit; }
+.logo span { color: var(--accent); }
+
+.search-container {
+    display: flex; align-items: center; background: #f5f5f5;
+    padding: 8px 15px; border-radius: 30px; width: 100%; max-width: 400px; justify-self: center;
+}
+.search-container input { border: none; background: transparent; outline: none; margin-left: 10px; width: 100%; font-size: 14px; }
+
+.nav-icons { display: flex; justify-content: flex-end; gap: 20px; align-items: center; }
+.icon-svg { width: 22px; height: 22px; cursor: pointer; fill: none; stroke: currentColor; stroke-width: 2; }
+
+/* --- GRID POST --- */
+main { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+h1 { margin-bottom: 40px; font-size: 32px; }
+
+.posts-grid { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; 
+}
+
+.post-card {
+    background: white; border-radius: 15px; border: 1px solid var(--border);
+    overflow: hidden; transition: 0.3s; height: 100%; display: flex; flex-direction: column;
+}
+.post-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+
+/* --- IL CONTENITORE --- */
+.post-img {
+    height: 200px;
+    width: 100%;
+    overflow: hidden;    /* FONDAMENTALE: taglia l'immagine che esce dai bordi */
+    display: block;      /* Rimuoviamo 'flex' che serviva per le emoji ma disturba le foto */
+    position: relative;
+    background: #f9f9f9;
+    border-bottom: 1px solid var(--border);
+}
+
+/* --- L'IMMAGINE --- */
+.post-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   /* Riempie lo spazio senza schiacciarsi */
+    object-position: center;
+    display: block;      /* Toglie lo spazietto bianco sotto l'immagine */
+}
+
+/* Effetto zoom opzionale */
+.post-card:hover .post-img img {
+    transform: scale(1.08);
+    transition: transform 0.4s ease;
+}
+.post-content { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+.post-tag { color: var(--accent); font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; display: block; }
+.post-title { font-size: 18px; margin-bottom: 12px; line-height: 1.4; }
+.post-text { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; flex-grow: 1; }
+
+.post-footer { display: flex; gap: 15px; border-top: 1px solid var(--border); padding-top: 15px; margin-top: auto; color: var(--text-muted); }
+.footer-action { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: color 0.2s;}
+.footer-action:hover { color: var(--accent); }
+.footer-action svg { width: 18px; height: 18px; }
+
+.btn-load { padding: 14px 40px; border: 2px solid var(--primary); background: transparent; font-weight: 700; border-radius: 8px; cursor: pointer; display: block; margin: 50px auto; }
+
+/* --- AUTH LAYOUT --- */
+.auth-page-container {
+    display: flex; justify-content: center; align-items: center;
+    min-height: calc(100vh - 150px); padding: 40px; gap: 50px; flex-wrap: wrap;
+}
+
+.auth-image-side { 
+    /* Manteniamo le misure che hai scelto tramite l'arancione */
+    width: 400px; 
+    height: 400px; 
+    border-radius: 30px;
+    
+    /* Questo taglia l'immagine se prova a uscire dai bordi arrotondati */
+    overflow: hidden; 
+    
+    /* Togliamo il flex perché l'immagine deve riempire tutto, non stare al centro */
+    display: block; 
+    
+    flex-shrink: 0;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); 
+}
+
+.auth-image-side img {
+    /* Forza l'immagine a essere 400x400 come il box */
+    width: 100%;
+    height: 100%;
+    
+    /* Fondamentale per non schiacciare il disegno */
+    object-fit: cover; 
+    
+    display: block;
+}
+.auth-form-side { width: 400px; display: flex; justify-content: center; align-items: center; }
+.form-box { width: 100%; }
+
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 5px; }
+.form-group input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; outline: none; }
+.btn-auth { width: 100%; padding: 14px; background: var(--accent); color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+.btn-auth:hover { transform: scale(1.02); }
+
+/* Link switch Login/Signup */
+.auth-switch { text-align: center; margin-top: 20px; font-size: 13px; color: var(--text-muted); }
+.auth-switch a { color: var(--accent); font-weight: 700; text-decoration: none; }
+
+/* --- MODALE --- */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); justify-content: center; align-items: center; z-index: 2000; }
+.modal-content { background: white; padding: 40px; border-radius: 20px; text-align: center; max-width: 400px; width: 90%; }
+.m-btn { width: 100%; padding: 14px; margin: 10px 0; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; text-decoration: none; display: block; box-sizing: border-box; }
+.m-primary { background: var(--accent); color: white; }
+.m-secondary { background: #f5f5f5; color: var(--primary); }
+
+@media (max-width: 900px) {
+    .posts-grid { grid-template-columns: 1fr; }
+    .auth-page-container { gap: 20px; }
+    .auth-image-side { width: 100%; height: 200px; } 
+}
+.post-hero-img {
+    width: 100%;
+    height: 350px;         /* Mantiene l'altezza che avevi prima */
+    border-radius: 20px;   /* Arrotonda gli angoli */
+    overflow: hidden;      /* Taglia l'immagine se esce dai bordi arrotondati */
+    margin-bottom: 30px;
+    background: #e9ecef;   /* Colore di sfondo mentre carica */
+    position: relative;
+}
+
+.post-hero-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;     /* Fondamentale: riempie lo spazio senza deformare il kebab */
+    object-position: center;
+    display: block;
+}
+/* --- MENU A TENDINA (DROPDOWN) --- */
+.menu-wrapper {
+    position: relative; /* Serve per posizionare il menu rispetto all'icona */
+    display: flex;
+    align-items: center;
+}
+
+.dropdown-menu {
+    display: none; /* Nascosto di default */
+    position: absolute;
+    top: 40px; /* Distanza dall'alto */
+    right: 0;  /* Allineato a destra */
+    background-color: white;
+    min-width: 220px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    z-index: 3000;
+    overflow: hidden;
+    flex-direction: column;
+}
+
+/* Classe che aggiungeremo col JavaScript per mostrarlo */
+.dropdown-menu.show {
+    display: flex;
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+.dropdown-item {
+    padding: 15px 20px;
+    text-decoration: none;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 1px solid #f5f5f5;
+    transition: background 0.2s;
+    display: absolute;
+    align-items: center;
+    gap: 10px;
+}
+
+.dropdown-item:last-child { border-bottom: none; }
+.dropdown-item:hover { background-color: #f9f9f9; color: var(--accent); }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
